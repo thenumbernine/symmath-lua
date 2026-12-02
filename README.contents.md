@@ -1,6 +1,6 @@
-# Symbolic Math library for Lua
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+# Symbolic Math library for Lua
 
 ## Live Demo
 
@@ -25,7 +25,7 @@ https://thenumbernine.github.io/symmath/
 
 Online demo and API at https://thenumbernine.github.io/symmath/
 Example used at https://thenumbernine.github.io/metric/
-	and http://christopheremoore.net/gravitational-wave-simulation  
+	and http://christopheremoore.net/gravitational-wave-simulation
 
 <?=path'README.reference.md':read()?>
 
@@ -158,7 +158,7 @@ Output Examples:
 local fs = table()
 for f in path:rdir(function(f, isdir)
 	f = path(f)
-	return f.path ~= '.git' 
+	return f.path ~= '.git'
 		and f.path:sub(1,6) ~= 'server'
 		and (isdir or f.path:sub(-5) == '.html')
 end) do fs:insert(f) end
