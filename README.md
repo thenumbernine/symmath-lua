@@ -983,11 +983,7 @@ If you would like to use the benefits of shorthand lambdas of the [Lua langfix](
 
 ## SymMath Local Browser Interface
 
-This is a WIP.
-
-Setting the `SYMMATH_PATH` to the base directory of Symmath is required.
-
-Then cd to the dir of the worksheet you want to work on, and run `$SYMMATH_PATH/server/standalone.lua`
+cd to the dir of the worksheet you want to work on, and run `path/to/symmath/server/standalone.lua`
 
 This requires my lua-http project in order to run.
 

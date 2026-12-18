@@ -78,7 +78,13 @@ args.port = port
 	end
 
 	-- docroot is already set to cwd by parent class
-	self.symmathPath = assert(os.getenv'SYMMATH_PATH', 'SYMMATH_PATH not defined')
+	local fn = package.searchpath('symmath', package.path):gsub('\\', '/')
+	if fn then
+		self.symmathPath = path(fn):getdir().path
+	end
+	if not self.symmathPath then
+		error("I can't find require 'symmath' in the LUA_PATH")
+	end
 	self.symmathPath = self.symmathPath:gsub(os.sep, '/')
 
 	self:setupSandbox()

@@ -8,24 +8,19 @@
 			import { init } from './server/standalone-bridge-ajax.js';
 
 const worksheetFilename = "<?=worksheetFilename?>";
-const symmathPath = '.';	//standalone.lua includes SYMMATH_PATH in its search path
+const symmathPath = '.';
 const worksheets = [
 <?
 local path = require 'ext.path'
 
 -- [[ here and in tests/unit/unit.lua
-local symmathPath = os.getenv'SYMMATH_PATH'
-if symmathPath then
-	symmathPath = path(symmathPath)
-else
-	-- use pth
-	local fn = package.searchpath('symmath', package.path):gsub('\\', '/')
-	if fn then
-		symmathPath = path(fn):getdir()
-	end
+local symmathPath
+local fn = package.searchpath('symmath', package.path):gsub('\\', '/')
+if fn then
+	symmathPath = path(fn):getdir()
 end
 if not symmathPath then
-	error("SYMMATH_PATH not defined and I can't find require 'symmath' in the LUA_PATH")
+	error("I can't find require 'symmath' in the LUA_PATH")
 end
 --]]
 

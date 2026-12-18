@@ -97,11 +97,7 @@ If you would like to use the benefits of shorthand lambdas of the [Lua langfix](
 
 ## SymMath Local Browser Interface
 
-This is a WIP.
-
-You can cd to the dir of the worksheet you want to work on, and run `$SYMMATH_PATH/server/standalone.lua`
-
-It will determine the symmath location either based on `SYMMATH_PATH` environment variable or by Lua require search for `symmath`.
+cd to the dir of the worksheet you want to work on, and run `path/to/symmath/server/standalone.lua`
 
 This requires my lua-http project in order to run.
 
